@@ -1,0 +1,82 @@
+uuid: 2ccbcbd0-4e51-4c42-aa79-5685ce07920d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+  module:
+    - dynamic_entity_reference
+    - lms
+    - path
+id: group.lms_course.default
+targetEntityType: group
+bundle: lms_course
+mode: default
+content:
+  certificate:
+    type: dynamic_entity_reference_default
+    weight: 8
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 40
+      placeholder: ''
+    third_party_settings: {  }
+  focus_mode:
+    type: options_buttons
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  free_navigation:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  lessons:
+    type: lms_reference_table
+    weight: 1
+    region: content
+    settings:
+      view_data: lessons_selection.default
+    third_party_settings: {  }
+  membership_validation:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  revisit_mode:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  uid: true

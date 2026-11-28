@@ -1,0 +1,11 @@
+uuid: ebff152c-b528-4b5e-be17-95bc36cae219
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+id: lms_activity.token
+label: Token
+description: null
+targetEntityType: lms_activity
+cache: true

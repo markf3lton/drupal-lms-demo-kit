@@ -1,0 +1,11 @@
+uuid: 70730f33-775f-493b-9c85-d824c9ce480c
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group_config_wrapper.token
+label: Token
+description: null
+targetEntityType: group_config_wrapper
+cache: true

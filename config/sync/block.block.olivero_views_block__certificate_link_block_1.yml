@@ -1,0 +1,37 @@
+uuid: ef3538af-b13a-417a-ad4b-030866e3ebb0
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.certificate_link
+  module:
+    - system
+    - user
+    - views
+  theme:
+    - olivero
+id: olivero_views_block__certificate_link_block_1
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'views_block:certificate_link-block_1'
+settings:
+  id: 'views_block:certificate_link-block_1'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /group/5
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated

@@ -1,0 +1,11 @@
+uuid: 4c18ead5-950e-4b5c-a9f7-37de7d5b1a28
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+id: lms_lesson_status.token
+label: Token
+description: null
+targetEntityType: lms_lesson_status
+cache: true

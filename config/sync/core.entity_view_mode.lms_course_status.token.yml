@@ -1,0 +1,11 @@
+uuid: 83bda1e3-4734-4b71-a134-6064a0522524
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+id: lms_course_status.token
+label: Token
+description: null
+targetEntityType: lms_course_status
+cache: true

@@ -74,6 +74,9 @@ services:
           IMAGE_DIR="${TUGBOAT_ROOT}/web/sites/default/files/2026-11"
           mkdir -p "$IMAGE_DIR"
           php -r '$z = new ZipArchive(); if ($z->open($argv[1]) !== TRUE) { exit(1); } for ($i = 0; $i < $z->numFiles; $i++) { $n = $z->getNameIndex($i); if (preg_match("#^file/([^/]+\.png)$#", $n, $m)) { copy("zip://" . $argv[1] . "#" . $n, $argv[2] . "/" . $m[1]); } }' "${TUGBOAT_ROOT}/assets/courses/demo_phishing.zip" "$IMAGE_DIR"
+        # Restore the certificate PDF template the seeded FillPDF form references.
+        - mkdir -p "${TUGBOAT_ROOT}/web/sites/default/files/fillpdf"
+        - cp "${TUGBOAT_ROOT}/assets/certificates/certificate-of-completion_fill_form_fields.pdf" "${TUGBOAT_ROOT}/web/sites/default/files/fillpdf/"
         - chown -R www-data:www-data "${TUGBOAT_ROOT}/web/sites/default/files"
         # Private files (FillPDF templates) live outside the web root.
         - mkdir -p "${TUGBOAT_ROOT}/private"

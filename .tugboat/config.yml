@@ -50,8 +50,12 @@ services:
           fi
 
       build:
+        # Large config imports need more than PHP's 128M default; applies to drush and Apache.
+        - echo 'memory_limit = 512M' > /usr/local/etc/php/conf.d/zz-memory.ini
         # PHP zip extension for lms_yaml course imports (ZipArchive). In build, not init, so previews cloned from an older base preview get it too.
         - php -m | grep -qx zip || (apt-get update && apt-get install -y libzip-dev && docker-php-ext-install zip)
+        # pdftk fills the certificate PDF templates for FillPDF.
+        - command -v pdftk || (apt-get update && apt-get install -y pdftk-java)
         - composer install --optimize-autoloader
         - |
           if vendor/bin/drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
@@ -71,3 +75,6 @@ services:
           mkdir -p "$IMAGE_DIR"
           php -r '$z = new ZipArchive(); if ($z->open($argv[1]) !== TRUE) { exit(1); } for ($i = 0; $i < $z->numFiles; $i++) { $n = $z->getNameIndex($i); if (preg_match("#^file/([^/]+\.png)$#", $n, $m)) { copy("zip://" . $argv[1] . "#" . $n, $argv[2] . "/" . $m[1]); } }' "${TUGBOAT_ROOT}/assets/courses/demo_phishing.zip" "$IMAGE_DIR"
         - chown -R www-data:www-data "${TUGBOAT_ROOT}/web/sites/default/files"
+        # Private files (FillPDF templates) live outside the web root.
+        - mkdir -p "${TUGBOAT_ROOT}/private"
+        - chown -R www-data:www-data "${TUGBOAT_ROOT}/private"

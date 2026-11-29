@@ -48,6 +48,18 @@ To set up the class, perform the following steps as an LMS Admin:
 
 Students now see **Enroll** on the course.
 
+### Certificates
+
+LMS certificates can use [LMS Certificate](https://www.drupal.org/project/lms_certificate) (with [FillPDF](https://www.drupal.org/project/fillpdf)) or an alternative, [LMS Certificate Entity](https://www.drupal.org/project/lms_certificate_entity), which provides an LMS Certificate entity type you can customize with unique fields, use Drupal templates, and render to PDF using [Entity Print](https://www.drupal.org/project/entity_print).
+
+This demo uses FillPDF with pdftk. DDEV installs `pdftk-java` for you; run `ddev restart` if you pulled this into an existing project. FillPDF forms are content, not config, so a local install needs one (the live demo already has it). As an administrator (for example, `ddev drush uli`):
+
+1. Go to **Structure > FillPDF forms** (`/admin/structure/fillpdf`) and upload `assets/certificates/certificate-of-completion_fill_form_fields.pdf`.
+2. Edit the form's fields: `recipient_name` = `[user:display-name]`, `course_name` = `[group:title]`, `date` = `[current-date:custom:F j, Y]`.
+3. Edit the course and choose the form in **Certificate**.
+
+When a student passes the course, a **Download your certificate (PDF)** button appears on the course page.
+
 ### DDEV snapshots
 
 Take snapshots of your demo environment to make it easy to replay your demo sequences:
@@ -85,6 +97,7 @@ After the LMS admin steps:
 
 - Anonymous users see a course on the front page
 - Molly (demo student) can enroll and take the course
+- A student who passes the Phishing course can download a certificate
 - `/admin/lms/activity_type` lists 13 activity types
 
 ## Reset

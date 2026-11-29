@@ -1,15 +1,21 @@
-# Maintainer's Workflow
+# Suggested Maintainer's Workflow
 
 How to iterate on this kit without breaking the demo. Applies equally if you forked this repo.
 
 ### Branches
 
-| Branch | Role | Discipline |
-| :--- | :--- | :--- |
-| `main` | The starter kit and the live demo. Its Tugboat Base Preview must always be demo-ready. | Changes arrive by merging `lms` (or an urgent fix branch). Never commit to it directly. |
-| `lms` | Development and demo iteration. Every change lands here first. | Unrestricted, but keep it buildable. |
+`main` is the starter kit and the live demo, and its Tugboat Base Preview must stay demo-ready. Never commit to it directly. Branch from `main` for everything:
 
-When `lms` is in a state you're happy with, merge it into `main`. Afterwards the two branches are identical, and the next round of work starts from there.
+- **Minor changes** (README, core update): a short-lived branch. PR, merge, delete.
+- **Major work** (trying out new demo features): a long-lived branch such as `lms`. Merge `main` into it regularly, and merge it back when it's ready.
+
+```shell
+git switch main && git pull
+git switch -c <topic>
+ddev snapshot restore demo-ready   # or the branch's own baseline snapshot
+```
+
+Open a PR to `main` and merge with a **merge commit**, not squash, so individual commits survive. A PR preview clones `main`'s database, so a new dump only appears after the merge and a refresh of the Base Preview.
 
 Early tags mark the pre-LMS Drupal baseline. To take the project in a different direction without starting over, branch from one: `git checkout -b new-direction 0.03`.
 
@@ -22,11 +28,9 @@ Early tags mark the pre-LMS Drupal baseline. To take the project in a different 
 | `ddev drush recipe recipes/lms_demo_kit` | Adding LMS to a site that already exists | Additive; never deletes existing config. Test against vanilla `standard`. |
 | `ddev snapshot restore <name>` | Resetting between local demo runs | Fastest of all; local only. |
 
-### Daily iteration (on `lms`, local)
+### Daily iteration (on a topic branch, local)
 
 ```shell
-git switch lms && git pull
-ddev snapshot restore lms-baseline       # database must match the branch (see below)
 ddev snapshot --name=before-experiment   # before risky work
 
 # work: make changes in the UI...
@@ -38,16 +42,16 @@ git commit -m "..."
 ddev snapshot restore before-experiment  # bail out if needed
 ```
 
-Then publish and check it on the `lms` preview:
+Then push. A PR preview builds on every push; a branch preview doesn't, so refresh it:
 
 ```shell
 git push
-tugboat refresh 6aebcd14f3375230f31467d4   # lms branch preview; branch previews don't build on push
+tugboat refresh <branch preview id>
 ```
 
 The database is the working copy; `config/sync/` is the source of truth. Export early, commit small, one logical change per commit. Content (courses, users, enrollments) is not config — it lives only in the database until captured by the refresh ritual.
 
-**Match the database to the branch before exporting.** `config:export` writes whatever the database holds. Exporting on `main` against a database built on `lms` drags `lms`-only config into `main`. Restore `demo-ready` when on `main`, `lms-baseline` when on `lms`.
+**Match the database to the branch before exporting.** `config:export` writes whatever the database holds, so exporting against a database built for another branch drags that branch's config in. Restore `demo-ready` on `main`, or the branch's own baseline on a long-lived one.
 
 **Adding or updating modules:**
 
@@ -62,31 +66,17 @@ git add composer.json composer.lock config/sync/<files>
 
 Always export after `updb`. Updates often add new config keys; if `config/sync` doesn't have them, every Tugboat build runs `updb` and then `config:import` deletes them again.
 
-### Merging `lms` into `main`
+### Merging into `main`
 
-When `lms` is demo-ready:
-
-1. Open a PR from `lms` to `main` on GitHub. Merge with a **merge commit**, not squash, so the individual commits survive.
+1. Open a PR to `main` on GitHub and merge with a **merge commit**.
 2. Refresh the Base Preview: `tugboat refresh 6a5130b4ade5ea818708743e`. Check a course page.
-3. Fast-forward `lms` to the merge commit so both branches point at the same place:
+3. On a long-lived branch, bring `main` back in (this also takes in any urgent fix):
 
    ```shell
-   git switch lms && git pull
-   git merge --ff-only origin/main && git push
+   git switch <branch> && git merge origin/main
    ```
 
 4. If it's a milestone, tag `main` and add a [changelog](changelog.md) row.
-
-### Urgent fixes to `main`
-
-If `main` itself is broken and `lms` has unfinished work, don't merge `lms` early. Branch from `main` instead:
-
-```shell
-git switch main && git pull
-git switch -c fix-<name>
-# fix, commit, push, open a PR to main, merge it
-git switch lms && git merge origin/main   # bring the fix into lms
-```
 
 ### Refresh ritual
 
@@ -102,7 +92,6 @@ ddev drush user:password admin "$(openssl rand -base64 32)"   # random, never th
 ddev drush sql:query "TRUNCATE sessions;"    # clear live sessions (see note)
 ddev drush sql:dump --structure-tables-list='cache*,history,search_*,sessions,watchdog,key_value_expire' | gzip > .tugboat/database.sql.gz
 
-
 # 3. Snapshot the new baseline
 ddev snapshot --name=demo-ready
 
@@ -111,9 +100,7 @@ git add config/sync .tugboat/database.sql.gz
 git commit -m "Refresh demo baseline: <what changed>"
 ```
 
-The `--structure-tables-list` dump keeps the schema for the transient tables — cache*, history, search_*, sessions, watchdog, key_value_expire — but drops their rows. Smaller dump, no stale session rows that might cause `drush uli` errors, and no log or cache noise from your local work. It names the tables outright because `--structure-tables-key=common` only works if a `drush/drush.yml` defines that key, and this repo has none, so drush ignored it and dumped everything.
-
-Do this rarely. Code and config reach previews without a new dump (see Tugboat below); only changes to demo content, users, or enrollments need one.
+The dump keeps the schema of the transient tables (cache*, history, search_*, sessions, watchdog, key_value_expire) but drops their rows. They're named outright because `--structure-tables-key=common` is ignored without a `drush/drush.yml`, which this repo lacks.
 
 Recipe `content/` is not part of this ritual — it carries a minimal starter set, revised deliberately and rarely, not as a side effect of demo iteration.
 
@@ -122,7 +109,7 @@ Recipe `content/` is not part of this ritual — it carries a minimal starter se
 | Changed | Update | Notes |
 | :--- | :--- | :--- |
 | Site config | `config/sync/` via `config:export`, commit | Every time |
-| Demo course content | `.tugboat/database.sql.gz` via refresh ritual | Recipe content stays frozen |
+| Demo course content, FillPDF form | `.tugboat/database.sql.gz` via refresh ritual | Recipe content stays frozen |
 | Demo users / roster | `scripts/create-demo-users.sh` and re-dump DB | Script is source of truth for credentials; copy it to `recipes/lms_demo_kit/scripts/` too |
 | Modules/themes | `composer.json` + `composer.lock`; `cr`, `updb`, then export config | See "Adding or updating modules" |
 | Patches | `composer.json` `extra.patches`, then `ddev composer patches-relock` | Commit `patches.lock.json` too — composer-patches applies from the lock, not `composer.json` |
@@ -152,7 +139,6 @@ Previews import `.tugboat/database.sql.gz` during `update` — see [tugboat.md](
 
 - Every build runs `composer install`, `updb`, and `config:import`, so code and config changes reach a preview with a plain **refresh**. Only demo-content changes need a new dump.
 - **Refresh** and **Rebuild** both re-import the dump (`update`) and then run the build, so any demo activity is reset. Refresh restores the last build snapshot first; Rebuild re-runs `init` too.
-- Base Previews clone from `main`'s preview; `main` must stay demo-ready. Tugboat won't rebuild `main` while other previews depend on it — delete those first, then recreate them.
 
 ### Testing a fresh clone alongside your working copy
 
@@ -174,7 +160,3 @@ ddev drush cr
 ddev drush uli
 ddev launch
 ```
-
-### Tags
-
-Tag milestones on `main`. See [changelog](changelog.md).

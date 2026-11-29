@@ -87,7 +87,7 @@ git commit -m "Uninstall navigation module"
 ddev composer require \
   drupal/lms:^1.1 \
   drupal/lms_certificate:@dev \
-  drupal/lms_certificate_entity:@dev \
+  drupal/lms_focus_mode:^1.0@dev \
   drupal/lms_xapi:@alpha \
   drupal/lms_yaml:@beta \
   'drupal/lms_membership_request:*@alpha' \
@@ -95,9 +95,9 @@ ddev composer require \
   drupal/admin_toolbar:^3.6 \
   drupal/views_bulk_operations:^4.4
 
-ddev drush en -y lms lms_certificate lms_certificate_entity lms_xapi lms_yaml \
-  lms_membership_request grequest admin_toolbar admin_toolbar_tools \
-  views_bulk_operations
+ddev drush en -y lms lms_certificate lms_certificate_fillpdf lms_focus_mode \
+  lms_xapi lms_xapi_activity lrs_xapi lms_yaml lms_membership_request grequest \
+  admin_toolbar admin_toolbar_tools views_bulk_operations
 ```
 The per-package `@dev`/`@alpha`/`@beta`/`@RC` flags override stability for those packages only.
 

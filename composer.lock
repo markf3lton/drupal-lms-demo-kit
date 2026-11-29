@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1550c416a4ceb57dacbe875a7b764963",
+    "content-hash": "a7b22d28a08a79b0239a336b3b01bd96",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1754,52 +1754,6 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/lms_certificate",
                 "issues": "https://www.drupal.org/project/issues/lms_certificate"
-            }
-        },
-        {
-            "name": "drupal/lms_certificate_entity",
-            "version": "dev-1.0.x",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/lms_certificate_entity.git",
-                "reference": "2e2888c2d8473980429a3154540acb6d53341484"
-            },
-            "require": {
-                "drupal/core": "^10 || ^11",
-                "drupal/lms_certificate": "*"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "branch-alias": {
-                    "dev-1.0.x": "1.0.x-dev"
-                },
-                "drupal": {
-                    "version": "1.0.x-dev",
-                    "datestamp": "1782302900",
-                    "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Project has not opted into security advisory coverage!"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "lexfunk",
-                    "homepage": "https://www.drupal.org/user/823694"
-                },
-                {
-                    "name": "socketwench",
-                    "homepage": "https://www.drupal.org/user/65793"
-                }
-            ],
-            "description": "Provides a certificate entity type.",
-            "homepage": "https://www.drupal.org/project/lms_certificate_entity",
-            "support": {
-                "source": "https://git.drupalcode.org/project/lms_certificate_entity"
             }
         },
         {
@@ -8357,7 +8311,6 @@
         "drupal/default_content": 15,
         "drupal/grequest": 5,
         "drupal/lms_certificate": 20,
-        "drupal/lms_certificate_entity": 20,
         "drupal/lms_focus_mode": 20,
         "drupal/lms_membership_request": 15,
         "drupal/lms_xapi": 20,

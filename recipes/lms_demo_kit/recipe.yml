@@ -29,10 +29,16 @@ install:
   - lms_answer_plugins
   - lms_classes
   - lms_certificate
-  - lms_certificate_entity
+  - lms_certificate_fillpdf
+  - lms_focus_mode
   - lms_membership_request
   - lms_xapi
+  - lms_xapi_activity
   - lms_yaml
+  # Certificates (FillPDF, needs pdftk on the server), xAPI packages.
+  - fillpdf
+  - lrs_xapi
+  - token
   # Themes the course navigation blocks are placed in.
   - olivero
   - claro
@@ -47,3 +53,8 @@ config:
       simpleConfigUpdate:
         name: 'Drupal LMS'
         page.front: /courses
+    fillpdf.settings:
+      simpleConfigUpdate:
+        backend: pdftk
+        pdftk_path: pdftk
+        template_scheme: public

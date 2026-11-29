@@ -76,7 +76,7 @@ Always export after `updb`. Updates often add new config keys; if `config/sync` 
    git switch <branch> && git merge origin/main
    ```
 
-4. If it's a milestone, tag `main` and add a [changelog](changelog.md) row.
+4. If it's a milestone, see [Tagging a milestone](#tagging-a-milestone).
 
 ### Refresh ritual
 
@@ -131,7 +131,28 @@ ddev snapshot restore before-recipe-test
 
 Recipe config is sanitized — no `uuid:`, no `_core:` blocks. Strip them again when copying fresh files from `config/sync/`.
 
-Recipe work happens in `recipes/lms_demo_kit/` on any branch. Once it reaches `main`, publish it to [drupal.org/project/lms_demo_kit](https://www.drupal.org/project/lms_demo_kit).
+Recipe work happens in `recipes/lms_demo_kit/` on any branch. Once it reaches `main`, see [Releasing the recipe](#releasing-the-recipe).
+
+### Releasing the recipe
+
+The recipe is published from its own repo, `git@git.drupal.org:project/lms_demo_kit.git`. Clone it once, beside this one.
+
+1. In the clone, branch from `1.0.x`. Copy in `recipe.yml` and `config/`, and remove any config files deleted here. Edit `composer.json` and `README.md` by hand; they differ from this repo's.
+2. Commit, push the branch, and merge its merge request into `1.0.x` on drupalcode.org with a merge commit.
+3. On the [project page](https://www.drupal.org/project/lms_demo_kit), choose **Add new release**, pick the `1.0.x` branch, and add release notes. d.o creates the tag.
+4. Add a changelog row naming the new version (see below).
+
+### Tagging a milestone
+
+1. On a short branch from `main`, add a row at the top of the [changelog](changelog.md) and merge it.
+2. Tag the merge commit with an annotated tag, matching the earlier ones, and push it:
+
+   ```shell
+   git tag -a 0.11 <merge-commit> -m "<the changelog row's text>"
+   git push origin 0.11
+   ```
+
+The changelog row links to the tag, so it 404s until the push.
 
 ### Tugboat
 

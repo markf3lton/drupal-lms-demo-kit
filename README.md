@@ -135,6 +135,8 @@ ddev drush lms:reset-course <course_id>
 │       └── scripts/            # Copy of create-demo-users.sh
 ├── scripts/
 │   └── create-demo-users.sh    # Demo user creation (plus maintenance scripts)
+├── test/
+│   └── playwright/             # End-to-end tests (see its README.md)
 └── web/                        # Drupal docroot (core/contrib gitignored)
 ```
 
